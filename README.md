@@ -105,14 +105,19 @@ BUILD SUCCESS
 
 ## Test Coverage
 
-The unit tests cover the main system requirements:
+The unit tests cover the main system requirements and important edge cases:
 
 - Successfully reserve an available sedan.
+- Successfully reserve an available SUV.
 - Allow multiple reservations of the same car type when enough inventory exists.
 - Prevent overbooking when all cars of a type are unavailable.
 - Prevent overlapping reservations for the same car.
+- Prevent a new reservation from fully containing an existing reservation.
 - Allow a reservation when the previous reservation ends exactly at the new start time.
+- Allow a reservation when the new reservation ends exactly at an existing reservation's start time.
 - Reject invalid input such as null car type, null start date, or non-positive rental days.
+
+These tests verify that the reservation system handles both normal reservation flows and key boundary cases around limited inventory and overlapping time ranges.
 
 ## Future Improvements
 
